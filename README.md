@@ -21,6 +21,15 @@ DriveMate combines camera observations, trip context and deterministic safety ru
 
 The dashboard is in English. Spoken prompts and speech recognition currently use Romanian. This is a hackathon prototype. Physical vehicle control, production safety certification and automatic 112 integration are outside the implemented demo.
 
+## Team
+
+| Member | Role | Main areas |
+| --- | --- | --- |
+| [Andrei Popa](https://github.com/andreiul23) | P1 · Perception | Two-camera pipeline with OpenCV, MediaPipe and ONNX Runtime: eye closure, gaze zones, head pose, phone use, posture; multiprocess camera workers; recordings |
+| [Cristian Josan](https://github.com/PuiuXXL) | P2 · Context and safety | FastAPI core, shared contracts, attention/fatigue/distraction scoring, deterministic safety rules, SOS sequence |
+| [Sebastian Mot](https://github.com/sebastianmot-ro) | P3 · Assistant | Gemini assistant with structured actions, voice (edge-tts, browser speech), phone bridge |
+| [Șerban Ștefănescu](https://github.com/serbannnn) | P4 · Dashboard | React + TypeScript dashboard, Leaflet route planning and vehicle simulation |
+
 ## Architecture and role guides
 
 ```mermaid
@@ -35,12 +44,12 @@ flowchart LR
     Phone[Phone bridge] <--> P2
 ```
 
-| Role | Stack and responsibility | Technical documentation |
-| --- | --- | --- |
-| P1 | Python, OpenCV, MediaPipe, ONNX Runtime, multiprocess camera workers | [Perception](perception/README.md) |
-| P2 | Python, FastAPI, Pydantic, deterministic safety and scoring | [Core](core/README.md) |
-| P3 | Gemini, structured actions, edge-tts, browser voice, KDE Connect | [Assistant](assistant/README.md) |
-| P4 | React, TypeScript, Vite, Motion, Leaflet, route simulation | [Dashboard](dashboard/README.md) |
+| Role | Member | Stack and responsibility | Technical documentation |
+| --- | --- | --- | --- |
+| P1 | [Andrei Popa](https://github.com/andreiul23) | Python, OpenCV, MediaPipe, ONNX Runtime, multiprocess camera workers | [Perception](perception/README.md) |
+| P2 | [Cristian Josan](https://github.com/PuiuXXL) | Python, FastAPI, Pydantic, deterministic safety and scoring | [Core](core/README.md) |
+| P3 | [Sebastian Mot](https://github.com/sebastianmot-ro) | Gemini, structured actions, edge-tts, browser voice, KDE Connect | [Assistant](assistant/README.md) |
+| P4 | [Șerban Ștefănescu](https://github.com/serbannnn) | React, TypeScript, Vite, Motion, Leaflet, route simulation | [Dashboard](dashboard/README.md) |
 
 [shared/contracts.py](shared/contracts.py) defines the shared interface. P1 reports observations, P2 evaluates their meaning and validates actions, and P3/P4 communicate through these contracts.
 
